@@ -444,15 +444,8 @@ tips:["Marinate chicken thighs at home in olive oil, garlic, paprika, salt — z
 };
 
 const GEAR=[
-{cat:"Footwear",items:[{n:"Bont Vaypor G",note:"Wide toe box, SPD, low-arch insoles. Top pick.",d:true},{n:"Lake CX237/CX238 Wide",note:"Runner-up.",d:false},{n:"Superfeet Low Arch Insoles",d:true}]},
-{cat:"Power",items:[{n:"Nitecore NB10000 Gen4 × 2",note:"5 oz each, IPX7, 22.5W fast charge.",d:true}]},
-{cat:"Hygiene",items:[{n:"Sea to Summit Pocket Shower",d:true},{n:"Dr. Bronner's Castile Soap (2oz)",note:"Body wash + laundry.",d:true},{n:"Sea to Summit Airlite Towel (Small)",d:true}]},
-{cat:"Cooking",items:[{n:"MSR PocketRocket 2",d:true},{n:"Snow Peak Trek 700 Ti",note:"700ml titanium pot.",d:true},{n:"Folding grill grate",d:true},{n:"ColorCoral Silicone Bowl w/ Lid 42oz × 2",note:"Overnight oats vessel + eating bowl.",d:true}]},
-{cat:"Fire + Laundry",items:[{n:"BIC Mini lighter × 2",d:true},{n:"Vaseline cotton balls (homemade)",note:"Burns 3–5 min.",d:true},{n:"Sea to Summit Ultra-Sil Stuff Sack 8L",note:"Wash bag.",d:true},{n:"3ft paracord",note:"Clothesline.",d:true}]},
-{cat:"Essentials",items:[{n:"Black Diamond Spot Headlamp",note:"Needed for Paw Paw Tunnel (Mile 155).",d:true},{n:"Sawyer Squeeze Water Filter",d:true},{n:"Chamois cream (Butt'r or Squirt)",note:"Do not skip.",d:true},{n:"First aid + blister kit",note:"Moleskin, KT tape, ibuprofen, bandages.",d:true}]},
-{cat:"Utensils",items:[{n:"Light My Fire Titanium Spork × 2",d:true},{n:"MSR Alpine Long Spoon (shared)",d:true},{n:"Folding silicone spatula (shared)",d:true},{n:"Folding camp knife (shared)",note:"Leatherman Skeletool or similar.",d:true}]},
-{cat:"Insect Protection",items:[{n:"Sawyer Picaridin Spray 20% (3oz)",note:"8–14 hrs mosquito + tick. Odorless.",d:true},{n:"Sawyer Permethrin Spray",note:"Treat clothing 24+ hrs before departure.",d:true}]},
-{cat:"Cycling Kit",items:[{n:"Pearl Izumi Expedition PRO Bibs",d:true},{n:"Pearl Izumi PRO Mesh Jersey",d:true}]},
+{cat:"Cooking & Utensils",items:[{n:"Snow Peak Trek 700 Ti",note:"700ml titanium pot. Boiling water, tea, coffee, soup. Lid doubles as strainer.",d:true,url:"https://www.snowpeak.com/products/trek-700-titanium"},{n:"Vargo Titanium BiFold Grill (T-488)",note:"3.7 oz, folds to 1.25in thick, 60 sq in cooking surface. Sits over any fire ring.",d:true,url:"https://www.amazon.com/Vargo-T-488-Titanium-Bifold-Grill/dp/B07YJ67KFZ"},{n:"ColorCoral Silicone Bowl w/ Lid 42oz × 2",note:"Overnight oats vessel + eating bowl.",d:true,url:"https://www.amazon.com/Colorcoral-Collapsible-Silicone-Stainless-Microvave/dp/B07V2SHDG2"},{n:"Opinel No. 8 Stainless Steel Folding Knife",note:"1.5 oz, 3.25in blade. Get stainless (not carbon) to avoid rust.",d:true,url:"https://www.opinel-usa.com/products/no-8-opinel-stainless-steel-blade"},{n:"GSI Outdoors Pivot Tongs",note:"1.6 oz, folds from 7.75in to 6.5in. Better than a spatula for campfire grilling.",d:true,url:"https://gsioutdoors.com/products/pivot-tongs"}]},
+{cat:"Essentials",items:[{n:"Nitecore NB10000 Gen4 × 2",note:"5 oz each, IPX7, 22.5W fast charge. Two banks for the 72-hr off-grid stretch (NYC → Meyersdale Airstream).",d:true,url:"https://nitecorestore.com/products/nb10000gen4-usbc-lightweight-power-bank"},{n:"Headlamp",note:"Needed for Paw Paw Tunnel (Mile 155).",d:true},{n:"Sawyer Squeeze Water Filter",d:true,url:"https://www.amazon.com/gp/product/B00B1OSU4W"},{n:"First aid kit",note:"Moleskin, KT tape, ibuprofen, bandages.",d:true},{n:"Sea to Summit Pocket Shower",d:true,url:"https://seatosummit.com/products/pocket-shower"},{n:"Dr. Bronner's Castile Soap (2oz)",note:"Body wash + laundry.",d:true},{n:"Vaseline cotton balls (homemade)",note:"Burns 3–5 min. Fire starter.",d:true},{n:"20ft paracord",note:"Clothesline.",d:true,url:"https://www.amazon.com/Teceum-Paracord-Type-III-Black/dp/B0B3SGX74B"},{n:"Sawyer Picaridin Spray 20% (3oz)",note:"Skin repellent — 8–14 hrs mosquito + tick. Odorless.",d:true},{n:"Sawyer Permethrin Spray",note:"Treat clothing 24+ hrs before departure.",d:true}]},
 ];
 
 const NOTES=[
@@ -481,7 +474,7 @@ function buildChart(dayNum){
   const d=EDATA[dayNum]; if(!d) return '';
   const W=500,H=120,PL=42,PT=16,PB=26,PR=14;
   const iW=W-PL-PR,iH=H-PT-PB;
-  const ms=d.p.map(([m])=>m),es=d.p.map(([,e])=>e);
+  const ms=d.p.map(([m])=>m),es=d.p.map(([e])=>e);
   const minM=Math.min(...ms),maxM=Math.max(...ms);
   const minE=Math.min(...es)-30,maxE=Math.max(...es)+30,rE=maxE-minE;
   const toX=m=>PL+((m-minM)/(maxM-minM))*iW;
@@ -805,6 +798,7 @@ function buildGear(){
           <div>
             <div class="gear-item-name">${item.n}</div>
             ${item.note?`<div class="gear-item-note">${item.note}</div>`:''}
+            ${item.url?`<a href="${item.url}" target="_blank" class="link-web" style="font-size:.7rem;margin-top:.3rem;display:inline-block">🔗 Buy here</a>`:''}
           </div>
           <span class="gear-item-label">${item.d?'✓':'ALT'}</span>
         </div>`).join('')}
