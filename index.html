@@ -474,7 +474,7 @@ function buildChart(dayNum){
   const d=EDATA[dayNum]; if(!d) return '';
   const W=500,H=120,PL=42,PT=16,PB=26,PR=14;
   const iW=W-PL-PR,iH=H-PT-PB;
-  const ms=d.p.map(([m])=>m),es=d.p.map(([e])=>e);
+  const ms=d.p.map(([m])=>m),es=d.p.map(([,e])=>e);
   const minM=Math.min(...ms),maxM=Math.max(...ms);
   const minE=Math.min(...es)-30,maxE=Math.max(...es)+30,rE=maxE-minE;
   const toX=m=>PL+((m-minM)/(maxM-minM))*iW;
