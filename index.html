@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC → Pittsburgh · June 24–30, 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0a09;color:#e7e5e4;font-family:Georgia,serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:1.5rem;font-weight:700}
+
+/* HEADER */
+.header{background:#1c1917;border-bottom:1px solid #292524;padding:1.5rem}
+.header-inner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:860px;margin:0 auto}
+.title-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.25rem}
+.subtitle{color:#a8a29e;font-size:.875rem;margin-left:2.75rem;margin-bottom:.5rem}
+.trail-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-left:2.75rem;margin-top:.25rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;background:#292524;border:1px solid #44403c;border-radius:999px;padding:.25rem .75rem;font-size:.7rem;cursor:pointer}
+.pill:hover{background:#44403c}
+.pill-amber{color:#fbbf24}
+.pill-sky{color:#38bdf8}
+.stats{display:flex;gap:.75rem}
+.stat{background:#292524;border:1px solid #44403c;border-radius:.5rem;padding:.75rem 1rem;text-align:center}
+.stat-n{font-size:1.25rem;font-weight:700;color:#fbbf24}
+.stat-l{font-size:.7rem;color:#78716c;margin-top:.1rem}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid #292524;overflow-x:auto;background:#1c1917}
+.tab{padding:.75rem 1.25rem;font-size:.875rem;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;color:#78716c;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit}
+.tab:hover{color:#d6d3d1}
+.tab.active{border-bottom-color:#f59e0b;color:#fbbf24;font-weight:600}
+
+/* CONTENT */
+.content{max-width:860px;margin:0 auto;padding:1.5rem}
+
+/* ACCORDION */
+.day-card{border:1px solid #292524;border-radius:.75rem;overflow:hidden;margin-bottom:.75rem}
+.day-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;cursor:pointer;background:none;border:none;width:100%;text-align:left;color:inherit;font-family:inherit}
+.day-header:hover{background:rgba(28,25,23,.5)}
+.day-left{display:flex;align-items:center;gap:1rem}
+.day-num{width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(217,119,6,.4);flex-shrink:0}
+.day-info .day-label{font-weight:600;font-size:.875rem;color:#e7e5e4}
+.day-info .day-date{font-size:.75rem;color:rgba(245,158,11,.8);margin-top:.1rem}
+.day-info .day-miles{font-size:.75rem;color:#78716c;margin-top:.1rem}
+.day-info .day-elev{font-size:.75rem;color:rgba(217,119,6,.7);margin-top:.1rem}
+.chevron{color:#57534e;font-size:1.25rem;flex-shrink:0}
+.day-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid #292524}
+.day-body.open{display:block}
+
+/* SECTIONS */
+.section-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#78716c;margin:1rem 0 .5rem}
+
+/* STOP CARDS */
+.stop{border-radius:.5rem;padding:.875rem;border:1px solid;margin-bottom:.5rem}
+.stop-transit{background:rgba(15,23,42,.4);border-color:rgba(51,65,85,.4)}
+.stop-bl{background:rgba(26,46,5,.4);border-color:rgba(77,124,15,.5)}
+.stop-lunch{background:rgba(12,74,110,.4);border-color:rgba(3,105,161,.5)}
+.stop-dinner{background:rgba(124,45,18,.3);border-color:rgba(194,65,12,.5)}
+.stop-grocery{background:rgba(127,29,29,.3);border-color:rgba(185,28,28,.5)}
+.stop-activity{background:rgba(88,28,135,.3);border-color:rgba(126,34,206,.5)}
+.stop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.25rem}
+.stop-left{display:flex;align-items:flex-start;gap:.5rem}
+.stop-icon{margin-top:.1rem;flex-shrink:0}
+.stop-type{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.stop-name{font-size:.875rem;font-weight:600}
+.stop-addr{font-size:.7rem;color:#78716c;margin-top:.1rem}
+.stop-transit .stop-type,.stop-transit .stop-name{color:#cbd5e1}
+.stop-bl .stop-type,.stop-bl .stop-name{color:#bef264}
+.stop-lunch .stop-type,.stop-lunch .stop-name{color:#7dd3fc}
+.stop-dinner .stop-type,.stop-dinner .stop-name{color:#fdba74}
+.stop-grocery .stop-type,.stop-grocery .stop-name{color:#fca5a5}
+.stop-activity .stop-type,.stop-activity .stop-name{color:#d8b4fe}
+.stop-meta{text-align:right;flex-shrink:0;min-width:90px}
+.stop-meta .mi{font-size:.7rem;color:#78716c}
+.stop-meta .dist{font-size:.7rem;color:rgba(217,119,6,.6);margin-top:.1rem}
+.stop-meta .offset{font-size:.7rem;font-weight:500;margin-top:.1rem}
+.offset-on{color:rgba(16,185,129,.8)}
+.offset-off{color:rgba(251,146,60,.8)}
+.stop-note{font-size:.72rem;color:#a8a29e;margin-top:.5rem;margin-left:1.5rem;line-height:1.6}
+.stop-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem;margin-left:1.5rem}
+.link-web{font-size:.72rem;color:#fbbf24;text-decoration:underline}
+.link-web:hover{color:#f59e0b}
+.link-map{font-size:.72rem;color:#38bdf8;text-decoration:underline}
+.link-map:hover{color:#7dd3fc}
+
+/* CAMP CARD */
+.camp-card{background:rgba(28,25,23,.6);border:1px solid rgba(6,95,70,.4);border-radius:.5rem;padding:1rem;margin-top:.75rem}
+.camp-title{display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem}
+.camp-title span:first-child{font-size:1rem}
+.camp-title .cn{font-size:.875rem;font-weight:600;color:#6ee7b7}
+.camp-notes{font-size:.72rem;color:#a8a29e;line-height:1.6;margin-left:1.5rem}
+.camp-meta{margin-left:1.5rem;margin-top:.4rem}
+.camp-meta .dist{font-size:.72rem;color:rgba(217,119,6,.6)}
+.camp-meta .offset{font-size:.72rem;font-weight:500;margin-top:.15rem}
+.camp-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-left:1.5rem;margin-top:.4rem}
+.fw{display:flex;align-items:flex-start;gap:.4rem;margin-left:1.5rem;margin-top:.4rem;font-size:.72rem;color:#57534e}
+
+/* TRANSPORT */
+.transport-card{background:rgba(15,23,42,.4);border:1px solid rgba(51,65,85,.4);border-radius:.5rem;padding:1rem;margin-top:.75rem}
+.transport-name{font-size:.875rem;font-weight:600;color:#cbd5e1;margin-bottom:.25rem}
+.transport-note{font-size:.72rem;color:#a8a29e;line-height:1.6;margin-bottom:.4rem}
+
+/* ELEV NOTE */
+.elev-note{background:rgba(28,25,23,.4);border:1px solid rgba(120,53,15,.3);border-radius:.5rem;padding:.875rem;margin-top:.75rem}
+.elev-title{display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem;font-size:.875rem;font-weight:600;color:#e7e5e4}
+.elev-text{font-size:.72rem;color:#a8a29e;line-height:1.6;margin-left:1.5rem}
+
+/* MAP TAB */
+.map-wrap{background:#162032;border:1px solid #44403c;border-radius:.75rem;overflow:hidden;margin-bottom:.75rem}
+svg text{font-family:Georgia,serif}
+.map-panel{padding:.875rem 1rem;border-top:1px solid #44403c;display:none}
+.map-panel.show{display:block}
+.panel-name{font-size:.875rem;font-weight:600;color:#f5f5f4}
+.panel-meta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.3rem}
+.panel-trip{font-size:.75rem;color:#fbbf24}
+.panel-trail{font-size:.75rem;color:#a8a29e}
+.panel-elev{font-size:.75rem;color:#38bdf8}
+.panel-day{font-size:.75rem;color:#78716c}
+.panel-close{background:none;border:none;color:#78716c;font-size:1.25rem;cursor:pointer;float:right;line-height:1;padding:.1rem .3rem}
+.map-list{display:flex;flex-direction:column;gap:.25rem}
+.map-row{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border:1px solid rgba(41,37,36,.6);border-radius:.5rem;cursor:pointer;background:rgba(28,25,23,.4);width:100%;text-align:left;font-family:inherit;color:inherit}
+.map-row:hover{background:rgba(41,37,36,.4)}
+.map-row.sel{background:rgba(68,64,60,.6);border-color:#57534e}
+.map-dot{width:.5rem;height:.5rem;border-radius:50%;flex-shrink:0}
+.map-row-name{font-size:.75rem;color:#e7e5e4;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-row-trip{font-size:.7rem;color:rgba(251,191,36,.8);flex-shrink:0;margin-right:.5rem;font-family:monospace}
+.map-row-elev{font-size:.7rem;color:rgba(56,189,248,.6);flex-shrink:0}
+.trail-cards{display:grid;gap:.5rem;margin-top:.75rem}
+.trail-card{background:rgba(28,25,23,.6);border:1px solid #292524;border-radius:.75rem;padding:1rem}
+.trail-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.trail-card-name{font-size:.875rem;font-weight:600;color:#fbbf24}
+.trail-badge{font-size:.7rem;font-weight:700;background:#292524;border-radius:999px;padding:.2rem .6rem;color:#e7e5e4}
+.trail-desc{font-size:.72rem;color:#a8a29e;line-height:1.6;margin-bottom:.5rem}
+.trail-links{display:flex;gap:.75rem}
+
+/* TODO TAB */
+.todo-section{margin-bottom:1.5rem}
+.todo-section-title{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
+.todo-dot{width:.625rem;height:.625rem;border-radius:50%;flex-shrink:0}
+.todo-dot-red{background:#ef4444}
+.todo-dot-amber{background:#f59e0b}
+.todo-dot-purple{background:#a855f7}
+.todo-section-label{font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.todo-label-red{color:#f87171}
+.todo-label-amber{color:#fbbf24}
+.todo-label-purple{color:#c084fc}
+.todo-item{border-radius:.5rem;padding:1rem;border:1px solid;margin-bottom:.5rem;transition:opacity .2s}
+.todo-item.done{opacity:.45}
+.todo-item-inner{display:flex;align-items:flex-start;gap:.75rem}
+.todo-cb{width:1.25rem;height:1.25rem;border-radius:.2rem;border:2px solid;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-top:.1rem;background:none;font-family:inherit}
+.todo-cb.checked{background:#10b981;border-color:#10b981;color:white;font-size:.75rem;font-weight:700}
+.todo-text{font-size:.875rem;color:#e7e5e4;line-height:1.5;flex:1}
+.todo-text.done{text-decoration:line-through;color:#78716c}
+.todo-link{display:block;font-size:.72rem;color:#fbbf24;text-decoration:underline;margin-top:.3rem}
+.todo-link:hover{color:#f59e0b}
+.todo-phone{display:block;font-size:.72rem;color:#38bdf8;margin-top:.3rem}
+.todo-red{background:rgba(127,29,29,.1);border-color:rgba(153,27,27,.3)}
+.todo-amber{background:rgba(120,53,15,.1);border-color:rgba(146,64,14,.3)}
+.todo-purple{background:rgba(88,28,135,.1);border-color:rgba(107,33,168,.3)}
+.todo-cb-red{border-color:#ef4444}
+.todo-cb-amber{border-color:#f59e0b}
+.todo-cb-purple{border-color:#a855f7}
+
+/* FOOD TAB */
+.recipe-card{background:rgba(28,25,23,.6);border:1px solid #292524;border-radius:.75rem;overflow:hidden;margin-bottom:1rem}
+.recipe-header{padding:1rem 1.25rem;border-bottom:1px solid #292524;display:flex;align-items:center;gap:.5rem}
+.recipe-header-title{font-size:.875rem;font-weight:600;color:#e7e5e4}
+.recipe-badge{margin-left:auto;font-size:.7rem;color:#fbbf24}
+.recipe-body{padding:1.25rem}
+.ing-row{display:flex;gap:.75rem;margin-bottom:.25rem}
+.ing-amt{font-size:.72rem;color:#fbbf24;font-family:monospace;width:6rem;flex-shrink:0;margin-top:.1rem}
+.ing-name{font-size:.875rem;color:#d6d3d1}
+.recipe-box{background:rgba(41,37,36,.5);border:1px solid rgba(68,64,60,.5);border-radius:.5rem;padding:1rem;margin-top:.75rem}
+.recipe-box-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.recipe-box-title-green{color:#34d399}
+.recipe-box-title-blue{color:#38bdf8}
+.recipe-box-text{font-size:.72rem;color:#a8a29e;line-height:1.6}
+.cal-note{font-size:.72rem;color:rgba(251,191,36,.8);background:rgba(120,53,15,.1);border:1px solid rgba(146,64,14,.3);border-radius:.5rem;padding:.5rem .75rem;margin-top:.75rem}
+.day-food-card{border-bottom:1px solid rgba(41,37,36,.6)}
+.day-food-header{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;cursor:pointer;background:none;border:none;width:100%;text-align:left;color:inherit;font-family:inherit}
+.day-food-header:hover{background:rgba(28,25,23,.3)}
+.day-food-title{display:flex;align-items:center;gap:.5rem}
+.day-num-food{font-size:.875rem;font-weight:600;color:#fbbf24}
+.grill-badge{font-size:.65rem;background:rgba(124,45,18,.4);color:#fdba74;border:1px solid rgba(194,65,12,.4);border-radius:999px;padding:.15rem .5rem}
+.day-food-preview{font-size:.72rem;color:#78716c;margin-top:.25rem}
+.day-food-body{display:none;padding:.25rem 1.25rem 1rem}
+.day-food-body.open{display:block}
+.meal-row{display:flex;gap:.5rem;margin-bottom:.5rem}
+.meal-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;width:5rem;flex-shrink:0;margin-top:.15rem}
+.meal-b{color:#a3e635}
+.meal-l{color:#38bdf8}
+.meal-d{color:#fb923c}
+.meal-text{font-size:.72rem;color:#a8a29e;line-height:1.6;flex:1}
+.from-box{display:flex;gap:.5rem;align-items:flex-start;background:rgba(127,29,29,.1);border:1px solid rgba(153,27,27,.2);border-radius:.4rem;padding:.5rem .75rem;margin-bottom:.5rem}
+.from-label{font-size:.65rem;font-weight:700;color:#f87171;flex-shrink:0;margin-top:.1rem}
+.from-text{font-size:.72rem;color:#a8a29e;line-height:1.5;flex:1}
+.gr-title{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#f87171;margin-bottom:.3rem}
+.gr-item{display:flex;gap:.4rem;font-size:.72rem;color:#a8a29e;margin-bottom:.15rem}
+.gr-dot{color:#f87171;flex-shrink:0}
+.food-note{font-size:.72rem;color:#78716c;font-style:italic;border-left:2px solid #44403c;padding-left:.6rem;margin-bottom:.5rem}
+.tips-card{background:rgba(28,25,23,.6);border:1px solid #292524;border-radius:.75rem;padding:1.25rem;margin-top:.75rem}
+.tips-title{font-size:.875rem;font-weight:600;color:#e7e5e4;margin-bottom:.75rem}
+.tip-row{display:flex;gap:.5rem;font-size:.72rem;color:#a8a29e;line-height:1.6;margin-bottom:.4rem}
+.tip-arrow{color:#f59e0b;flex-shrink:0}
+
+/* GEAR TAB */
+.gear-card{border:1px solid #292524;border-radius:.75rem;overflow:hidden;margin-bottom:.75rem}
+.gear-header{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;cursor:pointer;background:none;border:none;width:100%;text-align:left;color:inherit;font-family:inherit}
+.gear-header:hover{background:rgba(28,25,23,.5)}
+.gear-header-left{display:flex;align-items:center;gap:.75rem}
+.gear-name{font-size:.875rem;font-weight:600;color:#e7e5e4}
+.gear-badge{font-size:.65rem;background:rgba(6,78,59,.4);color:#34d399;border:1px solid rgba(4,120,87,.4);border-radius:999px;padding:.15rem .5rem}
+.gear-body{display:none;padding:.25rem 1.25rem 1rem;border-top:1px solid #292524}
+.gear-body.open{display:block}
+.gear-item{border-radius:.4rem;padding:.6rem .75rem;border:1px solid;margin-bottom:.35rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.gear-decided{background:rgba(6,78,59,.4);border-color:rgba(4,120,87,.5)}
+.gear-alt{background:rgba(120,53,15,.3);border-color:rgba(217,119,6,.5)}
+.gear-item-name{font-size:.875rem;font-weight:500}
+.gear-decided .gear-item-name{color:#6ee7b7}
+.gear-alt .gear-item-name{color:#fcd34d}
+.gear-item-label{font-size:.7rem;font-family:monospace;opacity:.6;flex-shrink:0}
+.gear-decided .gear-item-label{color:#6ee7b7}
+.gear-alt .gear-item-label{color:#fcd34d}
+.gear-item-note{font-size:.7rem;color:#57534e;margin-top:.2rem}
+
+/* NOTES TAB */
+.note-item{display:flex;align-items:flex-start;gap:.75rem;background:rgba(28,25,23,.5);border:1px solid #292524;border-radius:.5rem;padding:.875rem 1rem;margin-bottom:.5rem}
+.note-icon{color:#f59e0b;flex-shrink:0;margin-top:.1rem}
+.note-text{font-size:.875rem;color:#d6d3d1;line-height:1.6}
+
+/* HIDDEN */
+.tab-content{display:none}
+.tab-content.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="title-row">
+        <span style="font-size:1.5rem">🚴</span>
+        <h1>DC to Pittsburgh</h1>
+      </div>
+      <div class="subtitle">June 24–30, 2026 &nbsp;·&nbsp; ~339 miles &nbsp;·&nbsp; 6 days &nbsp;·&nbsp; camping + airstream</div>
+      <div class="trail-pills">
+        <a class="pill pill-amber" href="https://www.nps.gov/choh/planyourvisit/index.htm" target="_blank">🛶 C&O Canal Towpath — 184.5 mi</a>
+        <a class="pill pill-sky" href="https://gaptrail.org/" target="_blank">🚂 Great Allegheny Passage — 150 mi</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">~339</div><div class="stat-l">Miles</div></div>
+      <div class="stat"><div class="stat-n">6</div><div class="stat-l">Days</div></div>
+      <div class="stat"><div class="stat-n">4</div><div class="stat-l">Camps</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('days',this)">Route &amp; Stops</button>
+  <button class="tab" onclick="switchTab('map',this)">Map</button>
+  <button class="tab" onclick="switchTab('todo',this)">To-Do ✓</button>
+  <button class="tab" onclick="switchTab('food',this)">Food Plan</button>
+  <button class="tab" onclick="switchTab('gear',this)">Gear</button>
+  <button class="tab" onclick="switchTab('notes',this)">Notes</button>
+</div>
+
+<div class="content">
+
+<!-- ═══ DAYS TAB ═══ -->
+<div id="tab-days" class="tab-content active"></div>
+
+<!-- ═══ MAP TAB ═══ -->
+<div id="tab-map" class="tab-content">
+  <div class="map-wrap">
+    <svg id="routeMap" viewBox="0 0 580 470" style="width:100%;max-height:420px;display:block"></svg>
+    <div class="map-panel" id="mapPanel">
+      <button class="panel-close" onclick="closePanelMap()">×</button>
+      <div class="panel-name" id="panelName"></div>
+      <div class="panel-meta">
+        <span class="panel-trip" id="panelTrip"></span>
+        <span class="panel-trail" id="panelTrail"></span>
+        <span class="panel-elev" id="panelElev"></span>
+        <span class="panel-day" id="panelDay"></span>
+      </div>
+    </div>
+  </div>
+  <div class="map-list" id="mapList"></div>
+  <div class="trail-cards">
+    <div class="trail-card">
+      <div class="trail-card-header"><span class="trail-card-name">C&O Canal Towpath</span><span class="trail-badge">184.5 mi</span></div>
+      <div class="trail-desc">Georgetown, DC → Cumberland, MD. Flat crushed limestone and packed dirt. Historic canal locks, aqueducts, and primitive hiker-biker campsites every 5–8 miles.</div>
+      <div class="trail-links">
+        <a class="link-web" href="https://www.nps.gov/choh/planyourvisit/index.htm" target="_blank">🔗 Trail info</a>
+        <a class="link-map" href="https://www.nps.gov/choh/planyourvisit/maps.htm" target="_blank">🗺️ Trail map</a>
+      </div>
+    </div>
+    <div class="trail-card">
+      <div class="trail-card-header"><span class="trail-card-name">Great Allegheny Passage (GAP)</span><span class="trail-badge">150 mi</span></div>
+      <div class="trail-desc">Cumberland, MD → Pittsburgh, PA. Crushed limestone rail-trail. Tunnels, viaducts, river valleys. Gentle 1.75% max grade through the Allegheny Mountains.</div>
+      <div class="trail-links">
+        <a class="link-web" href="https://gaptrail.org/" target="_blank">🔗 Trail info</a>
+        <a class="link-map" href="https://gaptrail.org/the-trail/maps/" target="_blank">🗺️ Trail map</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TODO TAB ═══ -->
+<div id="tab-todo" class="tab-content"></div>
+
+<!-- ═══ FOOD TAB ═══ -->
+<div id="tab-food" class="tab-content"></div>
+
+<!-- ═══ GEAR TAB ═══ -->
+<div id="tab-gear" class="tab-content"></div>
+
+<!-- ═══ NOTES TAB ═══ -->
+<div id="tab-notes" class="tab-content"></div>
+
+</div><!-- /content -->
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const DAYS=[
+{day:1,date:"Wed, June 24",label:"NYC → DC → Huckleberry Hill",miles:"~67.5 mi",elev:"~300 ft total. Nearly flat — C&O lock ramps only.",
+stops:[
+{n:"Amtrak Train 181 — NYC → DC Union Station",t:"transit",note:"Depart NYC 5:45am, arrive DC Union Station 9:00am. $90 total including bikes. Reserve bike space when booking.",mi:"NYC → DC (Trip Mi 0)",dist:"Starting point",offset:"N/A",url:"https://www.amtrak.com",maps:""},
+{n:"Say Cheese!",t:"bl",note:"BREAKFAST + PACK LUNCH. Egg sandwiches, smoothies. Order The Beast to pack for the trail. Open 7am daily. (202) 733-4743",mi:"C&O Mi 0 (Trip Mi 4.5)",dist:"4.5mi from Union Station",offset:"ON TRAIL",url:"https://saycheese-georgetown.com/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJp3L9bEu2t4kR2fLS1n4LEVY"},
+{n:"White's Ferry Store & Grill",t:"lunch",note:"LUNCH + WATER + RESTROOMS. 4.6★ 314 reviews. Boar's Head sandwiches, burgers, cold drinks, Potomac River views. Open Tue–Sun 9am–6pm ✓ Wed. (301) 250-3077",mi:"C&O Mi 35.5 (Trip Mi 40)",dist:"35.5mi from Say Cheese!",offset:"ON TRAIL",url:"https://www.whitesferrygrill.com",maps:"https://www.google.com/maps/place/?q=place_id:ChIJlUnM1NkitokRcWuIsGYjeeo"},
+{n:"Monocacy Aqueduct",t:"activity",note:"ACTIVITY. 516-ft seven-arch stone bridge (1833) — most impressive on the entire canal. Pit toilet on-site. Zero detour.",mi:"C&O Mi 42.1 (Trip Mi 46.6)",dist:"6.6mi from White's Ferry",offset:"ON TRAIL",url:"https://www.nps.gov/choh/learn/historyculture/themonocacyaqueduct.htm",maps:"https://www.google.com/maps/place/?q=place_id:ChIJ87hzoKEmtokRPr6NJQcy5os"},
+{n:"Weis Markets",t:"grocery",note:"DINNER GROCERIES. Open 7am–10pm. Sausages or pre-marinated chicken thighs. Last real grocery before camp.",mi:"C&O Mi 55 (Trip Mi 59.5)",dist:"12.9mi from Monocacy",offset:"~1.5mi off trail (uphill)",url:"https://www.weismarkets.com",maps:"https://www.google.com/maps/place/?q=place_id:ChIJ39InWe7hyYkRWMFLOh5ki3A"},
+],
+camp:{n:"Huckleberry Hill (C&O Mi 62.9)",icon:"⛺",note:"Free primitive camp. Fire pit, portable toilet, non-potable hand pump (use Sawyer). First-come.",dist:"7.9mi from Weis Markets (Trip Mi 67.4)",offset:"ON TRAIL",url:"https://www.canaltrust.org/pyv/huckleberry-hill-campsite/",maps:"https://maps.app.goo.gl/d2GNXcKtXEGCUHjV8",book:false,fw:"Collect deadfall on-site. NPS rules: grounded dead wood only."},
+},
+{day:2,date:"Thu, June 25",label:"Huckleberry Hill → Devil's Alley",miles:"~81.6 mi",elev:"~975 ft total. Flat with lock ramps throughout.",
+stops:[
+{n:"C&O Canal Grill & Pub",t:"lunch",note:"LUNCH. 4.6★ 193 reviews. Bike racks, cold water on arrival, outdoor patio. Burgers, sandwiches, wings. Open Thu 10am–11pm. Cross lift bridge at Mi 99.5, 0.3mi up W. Potomac St. (240) 366-8203",mi:"C&O Mi 99.5 (Trip Mi 104)",dist:"36.5mi from Huckleberry Hill",offset:"~0.3mi off trail",url:"https://www.canaltrust.org/pyv/co-canal-grill-pub/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJm6vS3cLzyYkRPpif_B7wCzc"},
+{n:"Buddy Lou's Eats, Drinks & Antiques",t:"lunch",note:"SNACK / LIGHT STOP. Right on trail. Crab fries, cold drinks, antique shop, ice cream downstairs. Open Thu 11am–8:30pm. (301) 678-6460",mi:"C&O Mi 124 (Trip Mi 128.5)",dist:"24.5mi from C&O Grill",offset:"ON TRAIL",url:"https://www.buddylous.com/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJ-chdJiIWyokRr551QMivdWU"},
+{n:"Bill's Place",t:"dinner",note:"DINNER. Right on trail. C&O landmark since 1896. Maryland crab soup, pork chop sandwich. Open Thu 11:30am–7pm. ⚠ CASH ONLY. Backup: eat at Buddy Lou's if you miss cutoff.",mi:"C&O Mi 144 (Trip Mi 148.5)",dist:"20mi from Buddy Lou's",offset:"ON TRAIL",url:"https://www.facebook.com/littleorleans",maps:"https://maps.app.goo.gl/gG3jDLXcoMoWmFF79"},
+{n:"B&B Butchering",t:"grocery",note:"OPTIONAL. Local butcher. Call to confirm Thu hours: (301) 478-2558.",mi:"C&O Mi ~144 (Trip Mi ~148)",dist:"Near Bill's Place",offset:"Near trail",url:"",maps:"https://share.google/3SooB4GC7mv5SLu2K"},
+],
+camp:{n:"Devil's Alley (C&O Mi 144.5)",icon:"⛺",note:"Free primitive camp. Fire pit, chemical toilet, hand pump. Remote — no vehicle access. Potomac River access for a rinse.",dist:"0.5mi from Bill's Place (Trip Mi 149)",offset:"ON TRAIL",url:"https://www.canaltrust.org/pyv/devils-alley-campsite/",maps:"https://maps.app.goo.gl/BqvP7ziD3KTG7hraA",book:false,fw:"Collect deadfall. NPS rules — downed dead wood only."},
+},
+{day:3,date:"Fri, June 26",label:"Devil's Alley → Meyersdale",miles:"~72 mi",elev:"~208 ft on C&O (flat). GAP climb: 1.75% grade for 24mi, +1,800 ft to Continental Divide (2,392 ft). Then 8mi descent. Hardest day of the trip.",
+stops:[
+{n:"Paw Paw Country Store",t:"activity",note:"SNACK STOP. Gas station/country store on trail. Snacks, drinks, supplies. Open 5:30am–10pm. (304) 947-5988",mi:"C&O Mi 157 (Trip Mi 161.5)",dist:"27mi from Devil's Alley",offset:"ON TRAIL",url:"https://www.canaltrust.org/pyv/liberty-gas-station-paw-paw-country-store/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJ0QSiumZwyokRhozJe-y9bFM"},
+{n:"The Crabby Pig",t:"lunch",note:"LUNCH + FUEL BEFORE CLIMB. Right where C&O ends and GAP begins. Eat a proper meal before the 24mi sustained climb. Open Fri 11am–9pm. (301) 724-7472",mi:"C&O Mi 184.5 / GAP Mi 0 (Trip Mi 189)",dist:"13mi from Paw Paw Store",offset:"ON TRAIL (C&O/GAP junction)",url:"https://www.crabbypig.com/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJDWgHDtuOyokRBrSrvhhPY3Y"},
+{n:"Summit Country Market",t:"grocery",note:"DINNER + BREAKFAST GROCERIES. 4.5★. Top-quality meats, cheeses, deli, bulk foods. Open Mon–Sat 8:30am–5pm ✓ Fri. (814) 634-1735",mi:"GAP Mi 32 (Trip Mi 221)",dist:"32mi from Crabby Pig",offset:"~1mi from airstream",url:"https://summitcountrymarket.com/",maps:"https://www.google.com/maps/place/?q=place_id:ChIJgdTRivTAyokRpVza3q-dnHY"},
+],
+camp:{n:"Adventure Lodging Airstream — 526 Main St, Meyersdale PA",icon:"🛖",note:"31-ft Airstream steps from GAP trailhead. A/C, hot showers, complimentary coffee/tea/oatmeal, bike wash, mountain views. Across from Western Maryland Train Station.",dist:"~1mi from Summit Country Market (Trip Mi 221)",offset:"Steps from GAP trail",url:"https://www.adventurelodgingllc.com/great-allegheny-airstream-orp5b5f8cbx",maps:"https://www.google.com/maps/place/?q=place_id:ChIJTZgLbkDByokRp8oBdt0rDSc",book:false,fw:""},
+},
+{day:4,date:"Sat, June 27",label:"Meyersdale → Ohiopyle",miles:"~40 mi",elev:"Mostly flat to gentle downhill following the Yough River. Hard climbing is behind you.",
+stops:[
+{n:"Ohiopyle Bakery & Sandwich Shoppe",t:"lunch",note:"LUNCH. 4.3★. From trail: Sherman St → right at fire house → alleyway left (white building, red signs). Fresh sandwiches packed for GAP riders. Open Sat noon–8pm. Call ahead: (724) 329-2253",mi:"GAP Mi 71.9 (Trip Mi 260.9)",dist:"40mi from Meyersdale Airstream",offset:"~0.2mi from trail",url:"http://ohiopylebakery.com",maps:"https://www.google.com/maps/place/?q=place_id:ChIJbT-uPF42NYgR-HzzDy4jWbY"},
+{n:"Falls Market Restaurant & General Store",t:"grocery",note:"CAMP GROCERIES. Stock up for grilling at Kentuck tonight. Open 7am–8pm daily.",mi:"GAP Mi 71.9 (Trip Mi 260.9)",dist:"Steps from bakery",offset:"ON TRAIL",url:"https://www.fallsmarketrestaurant.com/",maps:"https://share.google/QL2EmZgjfKPAm5mq9"},
+{n:"Meadow Run Natural Waterslides",t:"activity",note:"ACTIVITY. Only legal swim spot in a PA State Park outside pools. Rock-carved sandstone channels into a deep pool. Wear water shoes.",mi:"~0.5mi south of Ohiopyle (Trip Mi ~261)",dist:"0.5mi south of town",offset:"~0.5mi from trail",url:"https://ohiopyle.org/meadow-run-natural-waterslides-area",maps:"https://share.google/BGBec5C3Gr9Nm9RAV"},
+{n:"Cucumber Falls",t:"activity",note:"ACTIVITY. 30-ft bridal veil waterfall — walk behind the curtain during lower flow. Combine with waterslides into one afternoon.",mi:"Near waterslides (Trip Mi ~261)",dist:"Near waterslides",offset:"~0.5mi from trail",url:"https://ohiopyle.co/pages/cucumber-falls",maps:"https://share.google/Gec79P9m9CEnzjcRJ"},
+{n:"Ferncliff Peninsula",t:"activity",note:"ACTIVITY. Sandstone ledges and shallow Yough rapids — wading, swimming. Appalachian Trail passes through. Walkable from downtown.",mi:"GAP Mi 71.9 (Trip Mi 260.9)",dist:"Walkable from town",offset:"ON TRAIL",url:"https://ohiopyle.co/pages/ferncliff-trail",maps:"https://share.google/b1bVqplsmoagobmQo"},
+],
+camp:{n:"Kentuck Campground — Ohiopyle State Park",icon:"⛺",note:"Sites 015–025. Fire rings, hot showers nearby. Push bike 1/4mi up Beech Trail from GAP. $20–23/night. Firewood + ice at entrance. Do not bring outside PA wood.",dist:"1/4mi up Beech Trail from Ohiopyle (Trip Mi 260.9)",offset:"1/4mi off trail (Beech Trail)",url:"https://pennsylvaniastateparks.reserveamerica.com/camping/ohiopyle-state-park/r/campgroundDetails.do?contractCode=PA&parkId=880211",maps:"https://share.google/GEfwqpK1rh8wraJis",book:true,fw:"Firewood + ice at campground entrance. Grab meat at Falls Market."},
+},
+{day:5,date:"Sun, June 28",label:"Ohiopyle → Pittsburgh",miles:"~58 mi",elev:"Gentle descent along the Yough then Monongahela. Mostly flat, slight downhill.",
+stops:[
+{n:"The Trailside",t:"lunch",note:"LUNCH. ~42mi from Ohiopyle at GAP Mi 114 — right on the trail. Full bar, patio. Open Sun 11am–4pm. Note: Kickstand Kitchen (17mi mark) is CLOSED Sundays. (724) 872-5171",mi:"GAP Mi 114 (Trip Mi 303)",dist:"42mi from Ohiopyle",offset:"ON TRAIL",url:"",maps:"https://www.google.com/maps/place/?q=place_id:ChIJD00r2ETgNIgRoqx3CwDDaxI"},
+],
+camp:{n:"2123 Sarah St, Pittsburgh PA 15203",icon:"🎉",note:"Peel off near the Hot Metal Bridge (GAP Mi 146). Sarah St is a few blocks from the river.",dist:"16mi from The Trailside (Trip Mi 339)",offset:"~3 blocks from Hot Metal Bridge trail exit",url:"",maps:"",book:false,fw:""},
+},
+{day:6,date:"Mon, June 29",label:"Pittsburgh → New York City",miles:"0",elev:"",
+stops:[],
+transport:{n:"Amtrak Train 42 — Pittsburgh → NYC Moynihan Train Hall",note:"Depart 7:30am, arrive NYC Moynihan Train Hall 4:50pm. $89/person including bicycle. Only 6 bike slots — book ASAP.",url:"https://www.amtrak.com",maps:"https://www.google.com/maps/place/?q=place_id:ChIJv7Hin1jxNIgRNUE1xzDO_20"},
+camp:{n:"Home — NYC",icon:"🗽",note:"Explore Pittsburgh in the morning. Train departs 7:30am.",dist:"N/A",offset:"N/A",url:"",maps:"",book:false,fw:""},
+},
+];
+
+const MAP_STOPS=[
+{l:"NYC Penn Station",lat:40.750,lng:-73.993,c:"#f59e0b",day:"Start",tripMi:"—",trailMi:"Pre-trail",elev:"33 ft"},
+{l:"DC Union Station",lat:38.897,lng:-77.006,c:"#f59e0b",day:"Day 1",tripMi:"Trip Mi 0",trailMi:"Trip start",elev:"25 ft"},
+{l:"Say Cheese! / C&O Mi 0",lat:38.9047,lng:-77.0615,c:"#a3e635",day:"Day 1",tripMi:"Trip Mi 4.5",trailMi:"C&O Mi 0",elev:"25 ft"},
+{l:"White's Ferry",lat:39.154,lng:-77.519,c:"#38bdf8",day:"Day 1",tripMi:"Trip Mi 40",trailMi:"C&O Mi 35.5",elev:"~265 ft"},
+{l:"Monocacy Aqueduct",lat:39.224,lng:-77.452,c:"#c084fc",day:"Day 1",tripMi:"Trip Mi 46.6",trailMi:"C&O Mi 42.1",elev:"~280 ft"},
+{l:"Weis Markets",lat:39.334,lng:-77.639,c:"#f97316",day:"Day 1",tripMi:"Trip Mi 59.5",trailMi:"C&O Mi 55",elev:"~380 ft"},
+{l:"Huckleberry Hill ⛺",lat:39.320,lng:-77.721,c:"#4ade80",day:"Night 1",tripMi:"Trip Mi 67.4",trailMi:"C&O Mi 62.9",elev:"~310 ft | +300 ft"},
+{l:"C&O Grill",lat:39.601,lng:-77.821,c:"#38bdf8",day:"Day 2",tripMi:"Trip Mi 104",trailMi:"C&O Mi 99.5",elev:"~475 ft"},
+{l:"Buddy Lou's",lat:39.699,lng:-78.177,c:"#38bdf8",day:"Day 2",tripMi:"Trip Mi 128.5",trailMi:"C&O Mi 124",elev:"~590 ft"},
+{l:"Bill's Place",lat:39.630,lng:-78.468,c:"#fb923c",day:"Day 2",tripMi:"Trip Mi 148.5",trailMi:"C&O Mi 144",elev:"~855 ft"},
+{l:"Devil's Alley ⛺",lat:39.627,lng:-78.371,c:"#4ade80",day:"Night 2",tripMi:"Trip Mi 149",trailMi:"C&O Mi 144.5",elev:"~855 ft | +975 ft"},
+{l:"Paw Paw Store",lat:39.534,lng:-78.458,c:"#c084fc",day:"Day 3",tripMi:"Trip Mi 161.5",trailMi:"C&O Mi 157",elev:"~910 ft"},
+{l:"Cumberland / Crabby Pig",lat:39.649,lng:-78.763,c:"#38bdf8",day:"Day 3",tripMi:"Trip Mi 189",trailMi:"C&O ends / GAP begins",elev:"~605 ft"},
+{l:"Continental Divide ⛰️",lat:39.773,lng:-79.117,c:"#ef4444",day:"Day 3",tripMi:"Trip Mi 212.5",trailMi:"GAP Mi 23.5",elev:"2,392 ft | Summit!"},
+{l:"Meyersdale Airstream 🛖",lat:39.813,lng:-79.020,c:"#c084fc",day:"Night 3",tripMi:"Trip Mi 221",trailMi:"GAP Mi 32",elev:"~1,900 ft | +2,000 ft"},
+{l:"Ohiopyle Bakery",lat:39.868,lng:-79.493,c:"#38bdf8",day:"Day 4",tripMi:"Trip Mi 260.9",trailMi:"GAP Mi 71.9",elev:"~1,250 ft"},
+{l:"Kentuck Camp ⛺",lat:39.866,lng:-79.494,c:"#4ade80",day:"Night 4",tripMi:"Trip Mi 260.9",trailMi:"GAP Mi 71.9",elev:"~1,250 ft | -650 ft"},
+{l:"The Trailside",lat:40.211,lng:-79.771,c:"#38bdf8",day:"Day 5",tripMi:"Trip Mi 303",trailMi:"GAP Mi 114",elev:"~880 ft"},
+{l:"Pittsburgh 🎉",lat:40.428,lng:-79.989,c:"#f43f5e",day:"Day 5",tripMi:"Trip Mi 339",trailMi:"GAP Mi 150",elev:"~730 ft | -520 ft"},
+];
+
+const TODOS={
+book:[
+{t:"Amtrak Train 181: NYC→DC, Wed Jun 24, 5:45am. $90 incl. bikes.",u:"https://www.amtrak.com"},
+{t:"Amtrak Train 42: Pittsburgh→NYC, Mon Jun 29, 7:30am. $89pp incl. bikes. Only 6 slots.",u:"https://www.amtrak.com"},
+{t:"Adventure Lodging Airstream, Meyersdale — Fri Jun 26. 526 Main St.",u:"https://www.adventurelodgingllc.com/great-allegheny-airstream-orp5b5f8cbx"},
+{t:"Kentuck Campground, Ohiopyle — Sat Jun 27. Sites 015–025.",u:"https://pennsylvaniastateparks.reserveamerica.com/camping/ohiopyle-state-park/r/campgroundDetails.do?contractCode=PA&parkId=880211"},
+],
+calls:[
+{t:"B&B Butchering — Confirm Thursday hours & meat availability",p:"(301) 478-2558"},
+{t:"Ohiopyle Bakery — Confirm Saturday hours (Google says noon–8pm)",p:"(724) 329-2253"},
+{t:"Bill's Place — Confirm cash only + hours before leaving NYC",p:"(301) 478-2701"},
+{t:"Summit Country Market — Confirm Friday hours + meat selection",p:"(814) 634-1735"},
+],
+optional:[
+{t:"Fallingwater tour — 9 miles from Ohiopyle. Book in advance, fills fast Saturdays.",u:"https://www.fallingwater.org"},
+{t:"Wilderness Voyageurs whitewater rafting, Ohiopyle — half-day Saturday.",u:"https://www.wilderness-voyageurs.com"},
+],
+};
+
+const FOOD={
+ing:[
+{a:"1/2 cup",i:"Rolled oats (not instant)"},
+{a:"1 tbsp",i:"Chia seeds"},
+{a:"2 tbsp",i:"PB2 powdered peanut butter"},
+{a:"1 packet",i:"Protein powder (Momentous or Legion, ~25g)"},
+{a:"2 tbsp",i:"Instant oat milk powder"},
+{a:"1 packet",i:"Honey"},
+{a:"2 tbsp",i:"Freeze-dried fruit"},
+{a:"1/4 tsp + pinch",i:"Cinnamon + Salt"},
+],
+pack:"AT HOME: Combine all dry ingredients (everything except honey) into one Ziploc bag per serving. Label bags Day 1–5. Pack honey packets separately. Make 5 bags per person (10 total). Store in a waterproof stuff sack.",
+night:"AT CAMP the night before: Dump bag into ColorCoral bowl. Add honey. Add 1–1.5 cups filtered water (Sawyer). Stir briefly. Seal lid. Sleep. Eat cold in the morning — no cooking, no dishes.",
+cal:"~600–700 cal per serving. Add a Clif bar on big days.",
+days:[
+{day:1,b:"Eat at Say Cheese! in Georgetown — egg sandwich + smoothie.",lu:"White's Ferry Store & Grill (C&O Mi 35.5, on trail) — eat the sandwich packed at Say Cheese!",d:"Grill at Huckleberry Hill campfire.",grill:true,from:"Weis Markets, Brunswick (C&O Mi 55, ~1.5mi off trail)",gr:["Sausages or pre-marinated chicken thighs (x2/person)","Instant couscous or ramen","Snack bars (Clif, RX, Honey Stinger)","Drinks + electrolytes"]},
+{day:2,b:"Overnight oats — prep the night before in ColorCoral bowl.",lu:"C&O Canal Grill & Pub, Williamsport (0.3mi off trail). Second stop: Buddy Lou's, Hancock (on trail).",d:"Bill's Place, Little Orleans — eat in. CASH ONLY. No cooking tonight.",grill:false,from:"",gr:[]},
+{day:3,b:"Overnight oats — prep at Devil's Alley camp.",lu:"Paw Paw Country Store (snack only) + The Crabby Pig, Cumberland (on trail) — eat here before the climb.",d:"Cook in Airstream kitchen.",grill:false,from:"Summit Country Market, Meyersdale (408 Cemetery Rd, ~1mi from airstream). Open Fri 8:30am–5pm.",gr:["Protein: steak, chicken, or sausages","Eggs + bacon for morning","Fresh veg: peppers, onion, zucchini","Butter/olive oil, tortillas","Salad mix + cherry tomatoes","Beer or wine"],note:"Airstream has 2-burner cooktop, microwave/convection, full fridge."},
+{day:4,b:"Cook full breakfast in Airstream before leaving — eggs, bacon, coffee.",lu:"Ohiopyle Bakery & Sandwich Shoppe (85 Main St, ~0.2mi from trail). Open Sat noon–8pm.",d:"Grill at Kentuck Campground.",grill:true,from:"Falls Market Restaurant & General Store, Ohiopyle (on trail). Open 7am–8pm daily.",gr:["Marinated chicken thighs or burger patties (x2–3/person)","Instant mashed potatoes or couscous","Corn on the cob (grill in husk)","Hot dogs as backup","Chips + salsa","S'mores supplies 🔥"]},
+{day:5,b:"Overnight oats — prep at Kentuck the night before.",lu:"The Trailside, West Newton (GAP Mi 114, on trail). Open Sun 11am–4pm.",d:"Restaurant in Pittsburgh — you've earned it. Eat somewhere great on the South Side.",grill:false,from:"",gr:[],note:"You made it. 339 miles. Dinner is on you tonight."},
+],
+tips:["Marinate chicken thighs at home in olive oil, garlic, paprika, salt — zip-lock with marinade. Good 48hrs unrefrigerated if sealed well.","Sausages are the most forgiving trail protein — pre-cooked, heat-tolerant.","Corn on the cob: grill in husk directly over coals 15–20 min. No prep needed.","Wait for flames to die to embers before cooking. Use the folding grill grate.","Instant couscous: boil 1 cup water, pour over, cover 5 min. Done.","S'mores are non-negotiable on Night 4 at Ohiopyle. 🔥"],
+};
+
+const GEAR=[
+{cat:"Footwear",items:[{n:"Bont Vaypor G",note:"Wide toe box, SPD, low-arch insoles. Top pick.",d:true},{n:"Lake CX237/CX238 Wide",note:"Runner-up.",d:false},{n:"Superfeet Low Arch Insoles",d:true}]},
+{cat:"Power",items:[{n:"Nitecore NB10000 Gen4 × 2",note:"5 oz each, IPX7, 22.5W fast charge.",d:true}]},
+{cat:"Hygiene",items:[{n:"Sea to Summit Pocket Shower",d:true},{n:"Dr. Bronner's Castile Soap (2oz)",note:"Body wash + laundry.",d:true},{n:"Sea to Summit Airlite Towel (Small)",d:true}]},
+{cat:"Cooking",items:[{n:"MSR PocketRocket 2",d:true},{n:"Snow Peak Trek 700 Ti",note:"700ml titanium pot.",d:true},{n:"Folding grill grate",d:true},{n:"ColorCoral Silicone Bowl w/ Lid 42oz × 2",note:"Overnight oats vessel + eating bowl.",d:true}]},
+{cat:"Fire + Laundry",items:[{n:"BIC Mini lighter × 2",d:true},{n:"Vaseline cotton balls (homemade)",note:"Burns 3–5 min.",d:true},{n:"Sea to Summit Ultra-Sil Stuff Sack 8L",note:"Wash bag.",d:true},{n:"3ft paracord",note:"Clothesline.",d:true}]},
+{cat:"Essentials",items:[{n:"Black Diamond Spot Headlamp",note:"Needed for Paw Paw Tunnel (Mile 155).",d:true},{n:"Sawyer Squeeze Water Filter",d:true},{n:"Chamois cream (Butt'r or Squirt)",note:"Do not skip.",d:true},{n:"First aid + blister kit",note:"Moleskin, KT tape, ibuprofen, bandages.",d:true}]},
+{cat:"Utensils",items:[{n:"Light My Fire Titanium Spork × 2",d:true},{n:"MSR Alpine Long Spoon (shared)",d:true},{n:"Folding silicone spatula (shared)",d:true},{n:"Folding camp knife (shared)",note:"Leatherman Skeletool or similar.",d:true}]},
+{cat:"Insect Protection",items:[{n:"Sawyer Picaridin Spray 20% (3oz)",note:"8–14 hrs mosquito + tick. Odorless.",d:true},{n:"Sawyer Permethrin Spray",note:"Treat clothing 24+ hrs before departure.",d:true}]},
+{cat:"Cycling Kit",items:[{n:"Pearl Izumi Expedition PRO Bibs",d:true},{n:"Pearl Izumi PRO Mesh Jersey",d:true}]},
+];
+
+const NOTES=[
+"Bill's Place: CASH ONLY. Bring cash from NYC.",
+"Paw Paw Tunnel (~C&O Mi 155, Day 3): 3,118 ft long, completely dark. Headlamp required.",
+"Big Savage Tunnel (GAP Mi 22, Day 3): 3,295 ft, ~50°F inside. Open in June.",
+"NPS fire rules: fires in provided grill/fire ring only. No open ground fires.",
+"Summit Country Market (Meyersdale): Closed Sundays. You're there Friday — it's open.",
+"Kickstand Kitchen (Connellsville): Closed Sundays — skip on Day 5.",
+"Permethrin: Spray bibs/jersey/socks 24+ hrs before departure so it bonds to fabric.",
+"Ohiopyle Bakery: Call ahead to confirm hours: (724) 329-2253.",
+"Harpers Ferry (~Mi 60.7, end of Day 1): Civil War history, 2mi off trail. Optional evening detour.",
+"Tire sizing: 700c × 45–50mm minimum for loaded C&O touring.",
+];
+
+// ─── TAB SWITCH ───────────────────────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function links(url,maps,ml){
+  if(!url&&!maps) return '';
+  const st=ml?'margin-left:1.5rem;':'';
+  return `<div class="stop-links" style="${st}">
+    ${url?`<a class="link-web" href="${url}" target="_blank">🔗 Website</a>`:''}
+    ${maps?`<a class="link-map" href="${maps}" target="_blank">📍 Maps</a>`:''}
+  </div>`;
+}
+
+function stopTypeClass(t){
+  return {transit:'stop-transit',bl:'stop-bl',lunch:'stop-lunch',dinner:'stop-dinner',grocery:'stop-grocery',activity:'stop-activity'}[t]||'stop-lunch';
+}
+function stopIcon(t){return {transit:'🚆',bl:'☕',lunch:'🥗',dinner:'🍖',grocery:'🥩',activity:'🗺️'}[t]||'🥗';}
+function stopLabel(t){return {transit:'TRANSIT',bl:'BREAKFAST / PACK LUNCH',lunch:'LUNCH',dinner:'DINNER',grocery:'GROCERIES',activity:'ACTIVITY'}[t]||'STOP';}
+function onTrail(offset){return offset==='ON TRAIL';}
+
+// ─── BUILD DAYS ───────────────────────────────────────────────────────────────
+function buildDays(){
+  const container=document.getElementById('tab-days');
+  container.innerHTML=DAYS.map((day,i)=>{
+    const campIcon=day.camp?day.camp.icon:'';
+    const campLabel=day.day===3?'Lodging':day.day>=5?'Destination':'Camp';
+    const stopsHTML=day.stops.map(s=>{
+      const on=onTrail(s.offset);
+      return `<div class="stop ${stopTypeClass(s.t)}">
+        <div class="stop-top">
+          <div class="stop-left">
+            <span class="stop-icon">${stopIcon(s.t)}</span>
+            <div>
+              <div class="stop-type">${stopLabel(s.t)}</div>
+              <div class="stop-name">${s.n}</div>
+            </div>
+          </div>
+          <div class="stop-meta">
+            <div class="mi">${s.mi}</div>
+            <div class="dist">↑ ${s.dist}</div>
+            <div class="offset ${on?'offset-on':'offset-off'}">${on?'✓ On trail':'⬡ '+s.offset}</div>
+          </div>
+        </div>
+        <div class="stop-note">${s.note}</div>
+        ${links(s.url,s.maps,true)}
+      </div>`;
+    }).join('');
+
+    const transportHTML=day.transport?`<div class="transport-card">
+      <div class="transport-name">🚆 ${day.transport.n}</div>
+      <div class="transport-note">${day.transport.note}</div>
+      ${links(day.transport.url,day.transport.maps,false)}
+    </div>`:'';
+
+    const campHTML=day.camp&&day.camp.n?`<div class="camp-card">
+      <div class="camp-title"><span>${campIcon}</span><span class="cn">${campLabel}: ${day.camp.n}</span></div>
+      ${day.camp.note?`<div class="camp-notes">${day.camp.note}</div>`:''}
+      <div class="camp-meta">
+        ${day.camp.dist&&day.camp.dist!=='N/A'?`<div class="dist">↑ ${day.camp.dist}</div>`:''}
+        ${day.camp.offset&&day.camp.offset!=='N/A'?`<div class="offset ${onTrail(day.camp.offset)||day.camp.offset.startsWith('Steps')?'offset-on':'offset-off'}">${onTrail(day.camp.offset)||day.camp.offset.startsWith('Steps')?'✓ '+day.camp.offset:'⬡ '+day.camp.offset}</div>`:''}
+      </div>
+      <div class="camp-links">
+        ${day.camp.url?`<a class="link-web" href="${day.camp.url}" target="_blank">${day.camp.book?'🔗 Book here':'🔗 Website'}</a>`:''}
+        ${day.camp.maps?`<a class="link-map" href="${day.camp.maps}" target="_blank">📍 Maps</a>`:''}
+      </div>
+      ${day.camp.fw?`<div class="fw"><span>🪵</span><span>${day.camp.fw}</span></div>`:''}
+    </div>`:'';
+
+    const elevHTML=day.elev?`<div class="elev-note">
+      <div class="elev-title"><span>⬆</span>Elevation Notes</div>
+      <div class="elev-text">${day.elev}</div>
+    </div>`:'';
+
+    return `<div class="day-card">
+      <button class="day-header" onclick="toggleDay(${i})">
+        <div class="day-left">
+          <div class="day-num">${day.day}</div>
+          <div class="day-info">
+            <div class="day-label">${day.label}</div>
+            <div class="day-date">${day.date}</div>
+            <div class="day-miles">${day.miles}${day.elev?' &nbsp;·&nbsp; ⬆ '+day.elev.split('.')[0]:''}</div>
+          </div>
+        </div>
+        <span class="chevron" id="chev-${i}">+</span>
+      </button>
+      <div class="day-body ${i===0?'open':''}" id="body-${i}">
+        ${elevHTML}
+        ${day.stops.length?'<div class="section-title">Stops</div>'+stopsHTML:''}
+        ${transportHTML}
+        ${campHTML}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDay(i){
+  const body=document.getElementById('body-'+i);
+  const chev=document.getElementById('chev-'+i);
+  const open=body.classList.toggle('open');
+  chev.textContent=open?'−':'+';
+}
+
+// ─── BUILD MAP ────────────────────────────────────────────────────────────────
+let selStop=null;
+function buildMap(){
+  const W=580,H=470,P=32;
+  const minLat=38.83,maxLat=40.58,minLng=-80.12,maxLng=-76.85;
+  const toX=lng=>P+((lng-minLng)/(maxLng-minLng))*(W-P*2);
+  const toY=lat=>P+((maxLat-lat)/(maxLat-minLat))*(H-P*2);
+  const pts=MAP_STOPS.map(s=>({...s,x:toX(s.lng),y:toY(s.lat)}));
+
+  const lineD=pts.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  let svg=`<text x="${W*.22}" y="${H*.45}" font-size="9" fill="#ffffff0d" font-weight="700" letter-spacing="4">MARYLAND</text>
+<text x="${W*.52}" y="${H*.18}" font-size="9" fill="#ffffff0d" font-weight="700" letter-spacing="4">PENNSYLVANIA</text>
+<text x="${W*.05}" y="${H*.6}" font-size="8" fill="#ffffff0a" font-weight="700" letter-spacing="2">W.VIRGINIA</text>
+<path d="${lineD}" fill="none" stroke="#f59e0b" stroke-width="7" opacity="0.07" stroke-linecap="round"/>
+<path d="${lineD}" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.55" stroke-dasharray="7,4" stroke-linecap="round"/>`;
+
+  pts.forEach((p,i)=>{
+    const big=p.day.startsWith('Night')||p.l.includes('🎉')||p.l.includes('⛰');
+    const r=big?9:5.5;
+    const lbl=p.l.replace(/[⛺🛖🎉⛰️]\s*/g,'').trim().slice(0,16);
+    const above=i%2===0;
+    const ly=above?p.y-r-6:p.y+r+11;
+    const my=above?ly+9:ly-9;
+    const miShort=p.trailMi.replace('C&O ','').replace('GAP ','').replace('C&O ends / GAP begins','Junction');
+    svg+=`<g onclick="selectStop(${i})" style="cursor:pointer">
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r+2.5}" fill="#0f1b2d" opacity="0.9"/>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${p.c}" stroke="#0f1b2d" stroke-width="1.5" id="dot-${i}"/>
+      <text x="${p.x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#8899aa" id="lbl-${i}">${lbl}</text>
+      <text x="${p.x.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-size="5.5" fill="#4a6080">${p.tripMi==='—'?'':p.tripMi.replace('Trip Mi ','Mi ')}</text>
+    </g>`;
+  });
+
+  svg+=`<g transform="translate(${W-P-13},${P+13})">
+    <circle r="12" fill="#0f1b2d" opacity="0.9" stroke="#3f3f46" stroke-width="1"/>
+    <text text-anchor="middle" y="-3" font-size="8" fill="#f59e0b" font-weight="700">N</text>
+    <text text-anchor="middle" y="9" font-size="6.5" fill="#71717a">S</text>
+  </g>`;
+
+  document.getElementById('routeMap').innerHTML=svg;
+
+  // Build list
+  const list=document.getElementById('mapList');
+  list.innerHTML=MAP_STOPS.map((s,i)=>`
+    <button class="map-row" id="row-${i}" onclick="selectStop(${i})">
+      <div class="map-dot" style="background:${s.c}"></div>
+      <span class="map-row-name">${s.l}</span>
+      <span class="map-row-trip">${s.tripMi}</span>
+      <span class="map-row-elev">${s.elev.split(' |')[0]}</span>
+    </button>`).join('');
+}
+
+function selectStop(i){
+  if(selStop===i){closePanelMap();return;}
+  if(selStop!==null){
+    const prev=document.getElementById('dot-'+selStop);
+    const prevLbl=document.getElementById('lbl-'+selStop);
+    const prevRow=document.getElementById('row-'+selStop);
+    if(prev)prev.setAttribute('stroke','#0f1b2d');
+    if(prevLbl)prevLbl.setAttribute('fill','#8899aa');
+    if(prevRow)prevRow.classList.remove('sel');
+  }
+  selStop=i;
+  const s=MAP_STOPS[i];
+  const dot=document.getElementById('dot-'+i);
+  const lbl=document.getElementById('lbl-'+i);
+  const row=document.getElementById('row-'+i);
+  if(dot)dot.setAttribute('stroke','#fff');
+  if(lbl){lbl.setAttribute('fill',s.c);lbl.setAttribute('font-weight','700');}
+  if(row)row.classList.add('sel');
+  document.getElementById('panelName').textContent=s.l;
+  document.getElementById('panelTrip').textContent='🚴 '+s.tripMi;
+  document.getElementById('panelTrail').textContent='📍 '+s.trailMi;
+  document.getElementById('panelElev').textContent='⬆ '+s.elev;
+  document.getElementById('panelDay').textContent=s.day;
+  document.getElementById('mapPanel').classList.add('show');
+}
+function closePanelMap(){
+  if(selStop!==null){
+    const dot=document.getElementById('dot-'+selStop);
+    const lbl=document.getElementById('lbl-'+selStop);
+    const row=document.getElementById('row-'+selStop);
+    if(dot)dot.setAttribute('stroke','#0f1b2d');
+    if(lbl){lbl.setAttribute('fill','#8899aa');lbl.setAttribute('font-weight','500');}
+    if(row)row.classList.remove('sel');
+    selStop=null;
+  }
+  document.getElementById('mapPanel').classList.remove('show');
+}
+
+// ─── BUILD TODO ───────────────────────────────────────────────────────────────
+const todoDone={};
+function buildTodo(){
+  const c=document.getElementById('tab-todo');
+  function section(title,items,dotCls,labelCls,itemCls,cbCls,prefix){
+    return `<div class="todo-section">
+      <div class="todo-section-title"><div class="todo-dot ${dotCls}"></div><span class="todo-section-label ${labelCls}">${title}</span></div>
+      ${items.map((x,i)=>{const k=prefix+i;return `<div class="todo-item ${itemCls}" id="ti-${k}">
+        <div class="todo-item-inner">
+          <button class="todo-cb ${cbCls}" id="cb-${k}" onclick="toggleTodo('${k}')">&nbsp;</button>
+          <div class="flex-1">
+            <div class="todo-text" id="tt-${k}">${x.t}</div>
+            ${x.u?`<a class="todo-link" href="${x.u}" target="_blank">🔗 Book / visit →</a>`:''}
+            ${x.p?`<span class="todo-phone">📞 ${x.p}</span>`:''}
+          </div>
+        </div>
+      </div>`}).join('')}
+    </div>`;
+  }
+  c.innerHTML=
+    section('Book ASAP',TODOS.book,'todo-dot-red','todo-label-red','todo-red','todo-cb-red','b')+
+    section('Calls to Make',TODOS.calls,'todo-dot-amber','todo-label-amber','todo-amber','todo-cb-amber','c')+
+    section('Optional',TODOS.optional,'todo-dot-purple','todo-label-purple','todo-purple','todo-cb-purple','o');
+}
+function toggleTodo(k){
+  todoDone[k]=!todoDone[k];
+  const done=todoDone[k];
+  document.getElementById('ti-'+k).classList.toggle('done',done);
+  document.getElementById('tt-'+k).classList.toggle('done',done);
+  const cb=document.getElementById('cb-'+k);
+  cb.classList.toggle('checked',done);
+  cb.textContent=done?'✓':'\xa0';
+}
+
+// ─── BUILD FOOD ───────────────────────────────────────────────────────────────
+const foodOpen={};
+function buildFood(){
+  const c=document.getElementById('tab-food');
+  const ingHTML=FOOD.ing.map(x=>`<div class="ing-row"><span class="ing-amt">${x.a}</span><span class="ing-name">${x.i}</span></div>`).join('');
+  const daysHTML=FOOD.days.map((d,i)=>`<div class="day-food-card">
+    <button class="day-food-header" onclick="toggleFood(${i})">
+      <div>
+        <div class="day-food-title">
+          <span class="day-num-food">Day ${d.day}</span>
+          ${d.grill?'<span class="grill-badge">🔥 Grilling</span>':''}
+        </div>
+        <div class="day-food-preview">${d.b.slice(0,60)}${d.b.length>60?'…':''}</div>
+      </div>
+      <span style="color:#57534e;font-size:1.1rem" id="fc-${i}">+</span>
+    </button>
+    <div class="day-food-body" id="fd-${i}">
+      <div class="meal-row"><span class="meal-label meal-b">BREAKFAST</span><span class="meal-text">${d.b}</span></div>
+      <div class="meal-row"><span class="meal-label meal-l">LUNCH</span><span class="meal-text">${d.lu}</span></div>
+      <div class="meal-row"><span class="meal-label meal-d">DINNER</span><span class="meal-text">${d.d}</span></div>
+      ${d.note?`<div class="food-note">${d.note}</div>`:''}
+      ${d.from?`<div class="from-box"><span class="from-label">🛒 FROM</span><span class="from-text">${d.from}</span></div>`:''}
+      ${d.gr.length?`<div class="gr-title">🥩 Grocery List</div>${d.gr.map(g=>`<div class="gr-item"><span class="gr-dot">•</span>${g}</div>`).join('')}`:''}
+    </div>
+  </div>`).join('');
+  const tipsHTML=FOOD.tips.map(t=>`<div class="tip-row"><span class="tip-arrow">→</span>${t}</div>`).join('');
+  c.innerHTML=`
+    <div class="recipe-card">
+      <div class="recipe-header"><span style="font-size:1.1rem">🌅</span><span class="recipe-header-title">Overnight Oats — Master Recipe</span><span class="recipe-badge">Days 2–5</span></div>
+      <div class="recipe-body">
+        ${ingHTML}
+        <div class="recipe-box"><div class="recipe-box-title recipe-box-title-green">📦 Pack at Home</div><div class="recipe-box-text">${FOOD.pack}</div></div>
+        <div class="recipe-box"><div class="recipe-box-title recipe-box-title-blue">🌙 Night Routine at Camp</div><div class="recipe-box-text">${FOOD.night}</div></div>
+        <div class="cal-note">⚡ ${FOOD.cal}</div>
+      </div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-header"><span style="font-size:1.1rem">🗓️</span><span class="recipe-header-title">Food by Day</span></div>
+      ${daysHTML}
+    </div>
+    <div class="tips-card"><div class="tips-title">🔥 Grilling Tips</div>${tipsHTML}</div>`;
+}
+function toggleFood(i){
+  const b=document.getElementById('fd-'+i);
+  const c=document.getElementById('fc-'+i);
+  const open=b.classList.toggle('open');
+  c.textContent=open?'−':'+';
+}
+
+// ─── BUILD GEAR ───────────────────────────────────────────────────────────────
+function buildGear(){
+  const c=document.getElementById('tab-gear');
+  c.innerHTML=GEAR.map((cat,i)=>{
+    const dc=cat.items.filter(x=>x.d).length;
+    return `<div class="gear-card">
+      <button class="gear-header" onclick="toggleGear(${i})">
+        <div class="gear-header-left">
+          <span class="gear-name">${cat.cat}</span>
+          <span class="gear-badge">${dc}/${cat.items.length} decided</span>
+        </div>
+        <span style="color:#57534e;font-size:1.1rem" id="gc-${i}">+</span>
+      </button>
+      <div class="gear-body" id="gb-${i}">
+        ${cat.items.map(item=>`<div class="gear-item ${item.d?'gear-decided':'gear-alt'}">
+          <div>
+            <div class="gear-item-name">${item.n}</div>
+            ${item.note?`<div class="gear-item-note">${item.note}</div>`:''}
+          </div>
+          <span class="gear-item-label">${item.d?'✓':'ALT'}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleGear(i){
+  const b=document.getElementById('gb-'+i);
+  const c=document.getElementById('gc-'+i);
+  const open=b.classList.toggle('open');
+  c.textContent=open?'−':'+';
+}
+
+// ─── BUILD NOTES ──────────────────────────────────────────────────────────────
+function buildNotes(){
+  document.getElementById('tab-notes').innerHTML=NOTES.map(n=>`
+    <div class="note-item"><span class="note-icon">⚠</span><span class="note-text">${n}</span></div>`).join('');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+buildDays();
+buildMap();
+buildTodo();
+buildFood();
+buildGear();
+buildNotes();
+</script>
+</body>
+</html>
